@@ -67,22 +67,22 @@ export default function Home() {
   };
 
   return (
-    <main style={{ margin: "24px" }}>
-      <h1>Solace Advocates</h1>
-      <div style={{ display: "flex", gap: "1rem", margin: "1rem 0" }}>
+    <main className="container mx-auto p-4 md:p-8">
+      <h1 className="text-3xl font-bold text-center mb-8">Solace Advocates</h1>
+      <div className="flex flex-col md:flex-row gap-4 mb-8">
         <input
           type="text"
           placeholder="Search advocates..."
           value={searchTerm}
           onChange={handleSearchChange}
-          style={{ border: "1px solid black", padding: "0.5rem" }}
+          className="border border-gray-300 rounded-md p-2 w-full md:w-1/3"
         />
         <select
           value={sortBy}
           onChange={handleSortByChange}
-          style={{ border: "1px solid black", padding: "0.5rem" }}
+          className="border border-gray-300 rounded-md p-2"
         >
-          <option value="">Select option...</option>
+          <option value="">Sort by...</option>
           <option value="firstName">First Name</option>
           <option value="lastName">Last Name</option>
           <option value="city">City</option>
@@ -92,7 +92,7 @@ export default function Home() {
         <select
           value={order}
           onChange={handleOrderChange}
-          style={{ border: "1px solid black", padding: "0.5rem" }}
+          className="border border-gray-300 rounded-md p-2"
         >
           <option value="asc">Ascending</option>
           <option value="desc">Descending</option>
@@ -100,50 +100,55 @@ export default function Home() {
       </div>
 
       {loading ? (
-        <p>Loading...</p>
+        <div className="text-center">
+          <p>Loading...</p>
+        </div>
       ) : (
         <>
-          <table>
-            <thead>
-              <tr>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>City</th>
-                <th>Degree</th>
-                <th>Specialties</th>
-                <th>Years of Experience</th>
-                <th>Phone Number</th>
-              </tr>
-            </thead>
-            <tbody>
-              {advocates.map((advocate) => (
-                <tr key={advocate.id}>
-                  <td>{advocate.firstName}</td>
-                  <td>{advocate.lastName}</td>
-                  <td>{advocate.city}</td>
-                  <td>{advocate.degree}</td>
-                  <td>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {advocates.map((advocate) => (
+              <div
+                key={advocate.id}
+                className="bg-white shadow-md rounded-lg p-6"
+              >
+                <h2 className="text-xl font-bold mb-2">
+                  {advocate.firstName} {advocate.lastName}
+                </h2>
+                <p className="text-gray-600">{advocate.city}</p>
+                <p className="text-gray-600">{advocate.degree}</p>
+                <div className="mt-4">
+                  <h3 className="font-semibold">Specialties:</h3>
+                  <div className="flex flex-wrap gap-2 mt-2">
                     {Array.isArray(advocate.specialties) &&
-                      advocate.specialties.map((s) => <div key={s}>{s}</div>)}
-                  </td>
-                  <td>{advocate.yearsOfExperience}</td>
-                  <td>{advocate.phoneNumber}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                      advocate.specialties.map((s) => (
+                        <span
+                          key={s}
+                          className="bg-gray-200 text-gray-800 px-2 py-1 rounded-full text-sm"
+                        >
+                          {s}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <p>
+                    <span className="font-semibold">Years of Experience:</span>{" "}
+                    {advocate.yearsOfExperience}
+                  </p>
+                  <p>
+                    <span className="font-semibold">Phone:</span>{" "}
+                    {advocate.phoneNumber}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
 
-          <div
-            style={{
-              marginTop: "1rem",
-              display: "flex",
-              alignItems: "center",
-              gap: "1rem",
-            }}
-          >
+          <div className="flex justify-center items-center gap-4 mt-8">
             <button
               onClick={() => handlePageChange(meta.page - 1)}
               disabled={meta.page <= 1}
+              className="bg-gray-800 text-white px-4 py-2 rounded-md disabled:bg-gray-400"
             >
               Previous
             </button>
@@ -153,6 +158,7 @@ export default function Home() {
             <button
               onClick={() => handlePageChange(meta.page + 1)}
               disabled={meta.page >= meta.totalPages}
+              className="bg-gray-800 text-white px-4 py-2 rounded-md disabled:bg-gray-400"
             >
               Next
             </button>

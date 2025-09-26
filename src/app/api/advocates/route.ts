@@ -1,8 +1,7 @@
 import db from "../../../db";
 import { advocates } from "../../../db/schema";
-import { advocateData } from "../../../db/seed/advocates";
 import { NextRequest, NextResponse } from "next/server";
-import { asc, desc, or, ilike, sql, count } from "drizzle-orm";
+import { asc, desc, or, ilike, count } from "drizzle-orm";
 import Advocate from "../../types/advocate";
 
 export async function GET(request: NextRequest) {
